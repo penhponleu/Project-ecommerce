@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - MasterIT Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="navbar">
+        <a href="index.html" class="logo">MasterIT Store</a>
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <a href="carts.html" aria-label="Shopping cart">
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="currentColor" role="img">
+              <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2z" />
+            </svg>
+          </a>
+        </nav>
+      </header>
+
+      <main class="page">
+        <table class="cart-table">
+          <thead>
+            <tr><th>Product</th><th>Quantity</th><th>Subtotal</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="cart-info">
+                  <img src="image/1872091-thickbox.webp" alt="Red Printed T-Shirt" />
+                  <div>
+                    <p>Red Printed T-Shirt</p>
+                    <small>Price $<span class="price">500.00</span></small>
+                    <a href="#" class="remove">Remove</a>
+                  </div>
+                </div>
+              </td>
+              <td><input type="number" class="qty" value="1" min="1" /></td>
+              <td class="sub">$500.00</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cart-info">
+                  <img src="image/images 14.jfif" alt="HRX Shoes" />
+                  <div>
+                    <p>HRX Shoes</p>
+                    <small>Price $<span class="price">1500.00</span></small>
+                    <a href="#" class="remove">Remove</a>
+                  </div>
+                </div>
+              </td>
+              <td><input type="number" class="qty" value="1" min="1" /></td>
+              <td class="sub">$1500.00</td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cart-info">
+                  <img src="image/images 19.jfif" alt="Reebok Tracksuit" />
+                  <div>
+                    <p>Reebok Tracksuit</p>
+                    <small>Price $<span class="price">1500.00</span></small>
+                    <a href="#" class="remove">Remove</a>
+                  </div>
+                </div>
+              </td>
+              <td><input type="number" class="qty" value="1" min="1" /></td>
+              <td class="sub">$1500.00</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="total-price">
+          <table>
+            <tr><td>Subtotal</td><td id="subtotal">$3500.00</td></tr>
+            <tr><td>Tax</td><td id="tax">$15.00</td></tr>
+            <tr><td>Total</td><td id="total">$3515.00</td></tr>
+          </table>
+        </div>
+      </main>
+
+      <script>
+        const TAX = 15;
+        const fmt = (n) => "$" + n.toFixed(2);
+        function update() {
+          let subtotal = 0;
+          document.querySelectorAll(".cart-table tbody tr").forEach((row) => {
+            const price = parseFloat(row.querySelector(".price").textContent);
+            const qty = Math.max(1, parseInt(row.querySelector(".qty").value) || 1);
+            const sub = price * qty;
+            row.querySelector(".sub").textContent = fmt(sub);
+            subtotal += sub;
+          });
+          document.getElementById("subtotal").textContent = fmt(subtotal);
+          document.getElementById("tax").textContent = fmt(subtotal ? TAX : 0);
+          document.getElementById("total").textContent = fmt(subtotal ? subtotal + TAX : 0);
+        }
+        document.querySelectorAll(".qty").forEach((q) => q.addEventListener("input", update));
+        document.querySelectorAll(".remove").forEach((a) =>
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            a.closest("tr").remove();
+            update();
+          })
+        );
+      </script>
+    </div>
+    <footer>
+      <p>Copyright &copy; 2023 - <strong>MasterIT Store</strong></p>
+    </footer>
+  </body>
+</html>
